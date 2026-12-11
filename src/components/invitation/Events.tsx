@@ -27,7 +27,7 @@ export function Events() {
 
   return (
     <Section id="celebrations" labelledBy="celebrations-title" tone="festive">
-      <SectionHeading id="celebrations-title" eyebrow={events.eyebrow} eyebrowGu={events.eyebrowGu} title={events.title} intro={events.intro} />
+      <SectionHeading id="celebrations-title" eyebrow={events.eyebrow} title={events.title} intro={events.intro} />
 
       <Reveal className="mt-8 flex justify-center">
         <button
@@ -35,7 +35,7 @@ export function Events() {
           className="btn-ghost"
           onClick={() => downloadIcs("wedding-celebrations.ics", buildIcs(events.list, coupleTitle(), wedding.siteUrl))}
         >
-          Add every rasam to my calendar
+          Add every event to my calendar
         </button>
       </Reveal>
 
@@ -47,11 +47,6 @@ export function Events() {
               <h3 className="text-center">
                 <span className="label block text-rose">Day {ORDINALS[d] ?? d + 1}</span>
                 <span className="font-display mt-2 block text-xl text-cream italic sm:text-2xl">{formatEventDay(list[0].start).full}</span>
-                {events.tithis[key] && (
-                  <span lang="gu" className="font-gujarati mt-1.5 block text-sm text-gold/70">
-                    {events.tithis[key]}
-                  </span>
-                )}
               </h3>
               <span className="h-px flex-1 bg-gradient-to-l from-transparent to-gold/40" />
             </Reveal>

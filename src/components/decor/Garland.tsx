@@ -1,5 +1,5 @@
 /**
- * A Gujarati "toran" — a garland of marigolds and mango leaves strung across a doorway
+ * A festive garland of marigolds and mango leaves strung across a doorway
  * to welcome guests. Drawn procedurally so it stays crisp at any width.
  */
 const W = 1200;
@@ -31,7 +31,7 @@ function Leaf({ x, y, rotate = 0 }: { x: number; y: number; rotate?: number }) {
   );
 }
 
-export function Toran({ className }: { className?: string }) {
+export function Garland({ className }: { className?: string }) {
   const swags = Array.from({ length: SWAGS }, (_, i) => {
     const x0 = i * SWAG_W;
     const flowers = Array.from({ length: 9 }, (_, k) => {

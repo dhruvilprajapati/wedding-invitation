@@ -6,18 +6,11 @@ type Props = {
   title: string;
   intro?: string;
   id?: string;
-  /** Optional Gujarati line shown above the eyebrow */
-  eyebrowGu?: string;
 };
 
-export function SectionHeading({ eyebrow, eyebrowGu, title, intro, id }: Props) {
+export function SectionHeading({ eyebrow, title, intro, id }: Props) {
   return (
     <Reveal className="mx-auto max-w-2xl text-center">
-      {eyebrowGu && (
-        <p lang="gu" className="font-gujarati mb-2 text-lg text-gold/90">
-          {eyebrowGu}
-        </p>
-      )}
       <p className="label text-gold/80">{eyebrow}</p>
       <h2 id={id} className="font-display text-foil mt-4 text-4xl font-semibold italic leading-tight sm:text-5xl md:text-6xl">
         {title}

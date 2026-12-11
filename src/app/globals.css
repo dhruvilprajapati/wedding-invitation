@@ -7,7 +7,7 @@
   --color-plum: #2b0620;
   --color-wine: #4a0a33;
   --color-magenta: #c2185b;
-  --color-rani: #ff2e88;
+  --color-hot-pink: #ff2e88;
   --color-rose: #ff6fa5;
   --color-blush: #ffc6de;
   --color-gold: #ffcf70;
@@ -21,7 +21,6 @@
   --font-label: var(--font-marcellus), "Marcellus", Georgia, serif;
   --font-script: var(--font-pinyon), "Pinyon Script", cursive;
   --font-body: var(--font-poppins), "Poppins", system-ui, sans-serif;
-  --font-gujarati: var(--font-gujarati-face), "Noto Serif Gujarati", serif;
 
   --ease-silk: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -71,7 +70,7 @@
     overflow-x: hidden;
   }
   ::selection {
-    background: color-mix(in oklab, var(--color-rani) 45%, transparent);
+    background: color-mix(in oklab, var(--color-hot-pink) 45%, transparent);
     color: var(--color-cream);
   }
   :focus-visible {
@@ -90,7 +89,7 @@
     background-clip: text;
     animation: var(--animate-shimmer);
   }
-  .text-rani {
+  .text-hot-pink {
     color: transparent;
     background: linear-gradient(90deg, #ff9fc7, #ff2e88 45%, #ffcf70);
     -webkit-background-clip: text;
@@ -118,7 +117,7 @@
     -webkit-mask-composite: xor;
     pointer-events: none;
   }
-  .bg-bandhani {
+  .bg-dots {
     background-image:
       radial-gradient(rgb(255 207 112 / 0.14) 1.4px, transparent 1.6px),
       radial-gradient(rgb(255 111 165 / 0.12) 1.4px, transparent 1.6px);

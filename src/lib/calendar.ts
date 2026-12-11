@@ -10,7 +10,7 @@ function location(event: WeddingEvent) {
   return `${venue.name}, ${venue.address}`;
 }
 
-/** The kankotri gives start times only, so calendar entries default to two hours. */
+/** The printed card gives start times only, so calendar entries default to two hours. */
 function endOf(event: WeddingEvent) {
   return event.end ?? new Date(new Date(event.start).getTime() + 2 * 3_600_000).toISOString();
 }

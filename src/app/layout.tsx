@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Marcellus, Noto_Serif_Gujarati, Pinyon_Script, Playfair_Display, Poppins } from "next/font/google";
+import { Marcellus, Pinyon_Script, Playfair_Display, Poppins } from "next/font/google";
 import { wedding } from "@/config/wedding";
 import { coupleTitle } from "@/lib/format";
 import "./globals.css";
@@ -8,17 +8,16 @@ const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfa
 const marcellus = Marcellus({ subsets: ["latin"], weight: "400", variable: "--font-marcellus", display: "swap" });
 const pinyon = Pinyon_Script({ subsets: ["latin"], weight: "400", variable: "--font-pinyon", display: "swap" });
 const poppins = Poppins({ subsets: ["latin"], weight: ["300", "400", "500", "600"], variable: "--font-poppins", display: "swap" });
-const gujarati = Noto_Serif_Gujarati({ subsets: ["gujarati"], weight: ["400", "600"], variable: "--font-gujarati-face", display: "swap", preload: false });
 
 const title = `${coupleTitle()} · Wedding Invitation`;
-const description = `You are warmly invited to celebrate the wedding of ${coupleTitle()} on ${wedding.date.display}. Find every rasam, time and venue here.`;
+const description = `You are warmly invited to celebrate the wedding of ${coupleTitle()} on ${wedding.date.display}. Find every event, time and venue here.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(wedding.siteUrl),
   title,
   description,
   applicationName: `${coupleTitle()} Wedding`,
-  keywords: ["wedding invitation", wedding.couple.groom.first, wedding.couple.bride.first, "Gujarati wedding", "Garba", wedding.couple.hashtag],
+  keywords: ["wedding invitation", wedding.couple.groom.first, wedding.couple.bride.first, "wedding celebration", wedding.couple.hashtag],
   alternates: { canonical: "/" },
   openGraph: {
     type: "website",
@@ -58,7 +57,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${playfair.variable} ${marcellus.variable} ${pinyon.variable} ${poppins.variable} ${gujarati.variable}`}>
+    <html lang="en-IN" className={`${playfair.variable} ${marcellus.variable} ${pinyon.variable} ${poppins.variable}`}>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
         {children}

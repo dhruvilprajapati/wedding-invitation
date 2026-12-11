@@ -3,7 +3,7 @@
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { useEffect, useState } from "react";
-import { Diya } from "@/components/decor/Diya";
+import { Lamp } from "@/components/decor/Lamp";
 import { Reveal } from "@/components/ui/Reveal";
 import { wedding } from "@/config/wedding";
 
@@ -61,9 +61,9 @@ export function Countdown() {
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent" />
       <Reveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
         <div className="flex items-end gap-4">
-          <Diya className="size-10 sm:size-12" />
+          <Lamp className="size-10 sm:size-12" />
           <p className="label text-gold/80">Counting down to forever</p>
-          <Diya className="size-10 sm:size-12" delay={0.8} />
+          <Lamp className="size-10 sm:size-12" delay={0.8} />
         </div>
         <h2 id="countdown-title" className="font-display mt-4 text-3xl text-cream italic sm:text-4xl">
           {done ? "Today, we say “forever”." : "Until we say “I do”"}

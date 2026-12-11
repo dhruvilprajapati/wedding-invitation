@@ -15,8 +15,8 @@ export function Venue() {
       <div className="mt-16 grid gap-8 lg:grid-cols-2">
         {ids.map((id, i) => {
           const venue = venues[id];
-          const rasams = events.list.filter((e) => e.venueId === id);
-          const days = [...new Set(rasams.map((e) => formatEventDay(e.start).full))];
+          const venueEvents = events.list.filter((e) => e.venueId === id);
+          const days = [...new Set(venueEvents.map((e) => formatEventDay(e.start).full))];
           return (
             <Reveal key={id} delay={i * 0.12} className="glass gold-border flex flex-col overflow-hidden rounded-[2rem]">
               <iframe
@@ -27,17 +27,14 @@ export function Venue() {
                 referrerPolicy="no-referrer-when-downgrade"
               />
               <div className="flex flex-1 flex-col p-7 sm:p-9">
-                <p lang="gu" className="font-gujarati text-lg text-gold/90">
-                  ॥ {venue.labelGu} ॥
-                </p>
-                <p className="label mt-1 text-blush/60">{venue.label}</p>
+                <p className="label text-gold/90">{venue.label}</p>
                 <h3 className="font-display mt-4 text-3xl text-cream">{venue.name}</h3>
                 <p className="mt-2 font-light text-blush/80">{venue.address}</p>
 
                 <div className="mt-6 border-t border-gold/10 pt-5">
                   <p className="label text-[0.62rem] text-gold/70">{days.join(" · ")}</p>
                   <ul className="mt-3 flex flex-wrap gap-2">
-                    {rasams.map((e) => (
+                    {venueEvents.map((e) => (
                       <li key={e.id} className="rounded-full border border-gold/15 px-3 py-1.5 text-xs text-blush/80">
                         <span aria-hidden className="mr-1">
                           {e.icon}

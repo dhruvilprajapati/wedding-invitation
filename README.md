@@ -14,9 +14,8 @@ npm run build      # production build (the page is fully static)
 
 **Everything guests see lives in [`src/config/wedding.ts`](src/config/wedding.ts).**
 
-- `events.list`: every rasam from the kankotri (Gujarati name, start time, venue)
-- `events.tithis`: the Vikram Samvat tithi shown under each day
-- `venues`: Shubh Sthal and Shubh Lagna Sthal (map links are built from the address)
+- `events.list`: every event from the printed invitation card (name, start time, venue)
+- `venues`: the family home and the wedding venue (map links are built from the address)
 - `siteUrl`: set this to your final Vercel URL after deploying
 - `music.src`: optional; put an mp3 in `public/audio/` and set the path
 
@@ -39,8 +38,8 @@ src/
   lib/                 calendar (.ics + Google Calendar), date formatting
   components/
     providers/         InvitationProvider: opened state, guest name, LazyMotion, reduced-motion
-    invitation/        EnvelopeGate, Hero, Countdown, Story, Events, EventCard, Venue, Blessings, Nav, MusicToggle, Footer
-    decor/             Toran, Mandala, Petals, Diya, Ornament (all hand-drawn SVG)
+    invitation/        EnvelopeGate, Hero, Countdown, Events, EventCard, Venue, Blessings, Nav, MusicToggle, Footer
+    decor/             Garland, Mandala, Petals, Lamp, Ornament (all hand-drawn SVG)
     ui/                Section, SectionHeading, Reveal, HeartBurst
 ```
 

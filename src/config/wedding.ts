@@ -2,14 +2,13 @@
  * ─────────────────────────────────────────────────────────────
  *  THE ONLY FILE YOU NEED TO EDIT.
  *  Every name, date, venue and line of copy on the site lives here.
- *  Rasam schedule and venues follow the printed kankotri.
+ *  Event schedule and venues follow the printed invitation card.
  * ─────────────────────────────────────────────────────────────
  */
 
 export type Venue = {
-  /** Short label, e.g. "Shubh Sthal" */
+  /** Short label, e.g. "Family Home" */
   label: string;
-  labelGu: string;
   name: string;
   address: string;
   /** Google Maps link. Built from the address by default. */
@@ -21,11 +20,9 @@ export type Venue = {
 export type WeddingEvent = {
   id: string;
   name: string;
-  /** Gujarati name as printed in the kankotri */
-  traditionalName: string;
   /** ISO 8601 with timezone offset, e.g. "2027-02-02T11:00:00+05:30" */
   start: string;
-  /** Optional — the kankotri lists start times only. Calendar entries default to 2 hours. */
+  /** Optional — the printed card lists start times only. Calendar entries default to 2 hours. */
   end?: string;
   description: string;
   venueId: VenueId;
@@ -43,15 +40,13 @@ const maps = (query: string) => ({
 
 const venues = {
   home: {
-    label: "Shubh Sthal",
-    labelGu: "શુભ સ્થળ",
+    label: "Family Home",
     name: "Swaminarayan Park",
     address: "D-44, Swaminarayan Park Vibhag-1, Karnavati Chowkdi, Vastral, Ahmedabad",
     ...maps("Swaminarayan Park Vibhag 1, Karnavati Chowkdi, Vastral, Ahmedabad"),
   },
   wedding: {
-    label: "Shubh Lagna Sthal",
-    labelGu: "શુભ લગ્ન સ્થળ",
+    label: "Wedding Venue",
     name: "Variya Prajapati Milan Mandir",
     address: "Rajendrapark Road, Odhav, Ahmedabad",
     ...maps("Variya Prajapati Milan Mandir, Rajendrapark Road, Odhav, Ahmedabad"),
@@ -66,13 +61,13 @@ export const wedding = {
   siteUrl: "https://dhruvil-weds-lakisha.vercel.app", // TODO: update after deploying
 
   couple: {
-    groom: { first: "Dhruvil", full: "Dhruvil", gu: "ચિ. ધ્રુવિલ" },
-    bride: { first: "Lakisha", full: "Lakisha", gu: "ચિ. લકીશા" },
+    groom: { first: "Dhruvil", full: "Dhruvil" },
+    bride: { first: "Lakisha", full: "Lakisha" },
     monogram: "D & L",
     hashtag: "#DhruvilWedsLakisha",
   },
 
-  /** The main ceremony moment (Hast Melap) — drives the countdown and hero date */
+  /** The wedding ceremony — drives the countdown and hero date */
   date: {
     iso: "2027-02-02T11:00:00+05:30",
     display: "Tuesday, 2nd February 2027",
@@ -83,10 +78,10 @@ export const wedding = {
   timeZone: "Asia/Kolkata",
 
   hero: {
-    blessings: ["॥ શ્રી ગણેશાય નમઃ ॥", "॥ શ્રી ચામુંડા માતાય નમઃ ॥"],
+    blessings: ["With the blessings of our families"],
     invitationLine: "request the honour of your presence at the wedding of",
     tagline:
-      "A Garba Queen, a boy who asks “what should we eat?” for 45 minutes, and a forever that begins with you there.",
+      "Two hearts, one promise, and a forever that begins with you there.",
   },
 
   envelope: {
@@ -95,137 +90,77 @@ export const wedding = {
     cta: "Break the seal",
   },
 
-  story: {
-    eyebrow: "Our Story",
-    title: "Better Together",
-    intro:
-      "Every love story is beautiful — ours just happens to include a lot of dandiya, Manchurian and ice cream.",
-    chapters: [
-      {
-        date: "The Beginning",
-        title: "Two strangers, one conversation",
-        body: "It started like most good things do — unexpectedly. One conversation turned into a hundred, and somewhere along the way, it stopped feeling like talking and started feeling like home.",
-        icon: "✨",
-      },
-      {
-        date: "27 September 2025",
-        title: "Officially, us",
-        body: "The day we decided we were better together. Neither of us knew it yet, but this was the first page of the rest of our lives.",
-        icon: "💞",
-      },
-      {
-        date: "Every Navratri",
-        title: "The Garba Queen",
-        body: "Some people dance to music. She waits all year for Garba season. Watching her twirl through nine nights of dandiya is still his favourite view in the world.",
-        icon: "💃🏻",
-      },
-      {
-        date: "Countless Dates",
-        title: "Manchurian & ice cream",
-        body: "Our relationship has survived many things — mostly forty-five-minute debates about where to eat. The answer is always Manchurian. Followed by ice cream. Non-negotiable.",
-        icon: "🍜",
-      },
-      {
-        date: "27 September 2026",
-        title: "One year, one question",
-        body: "On our first anniversary, a little gift box held a big surprise: a date. Save the date, Lakisha — the day I get to marry my best friend.",
-        icon: "🎁",
-      },
-      {
-        date: "2 February 2027",
-        title: "Forever begins",
-        body: "And now, the next chapter. We would love nothing more than for you to be there when it begins.",
-        icon: "💍",
-      },
-    ],
-  },
-
   venues,
 
   events: {
-    eyebrow: "Mangalik Prasango",
-    eyebrowGu: "માંગલિક પ્રસંગો",
-    title: "Join us for every rasam",
-    intro: "Three auspicious days of rituals, music and blessings. Come for one, stay for all.",
-    /** Vikram Samvat tithi for each day, keyed by local date (YYYY-MM-DD) */
-    tithis: {
-      "2027-01-31": "સંવત ૨૦૮૩ પોષ વદ નોમ",
-      "2027-02-01": "સંવત ૨૦૮૩ પોષ વદ દસમ",
-      "2027-02-02": "સંવત ૨૦૮૩ પોષ વદ અગિયારસ",
-    } as Record<string, string>,
+    eyebrow: "Celebrations",
+    title: "Join us for every celebration",
+    intro: "Three joyful days of ceremonies, music and blessings. Come for one, stay for all.",
     list: [
       {
-        id: "sagai-vidhi",
-        traditionalName: "સગાઈ વિધી",
-        name: "Sagai Vidhi",
+        id: "engagement",
+        name: "Engagement Ceremony",
         start: "2027-01-31T09:00:00+05:30",
         description: "The engagement ceremony, where two families formally come together and the celebrations begin.",
         venueId: "home",
         icon: "💐",
       },
       {
-        id: "ganesh-sthapana",
-        traditionalName: "ગણેશ સ્થાપના",
-        name: "Ganesh Sthapana",
+        id: "opening-prayer",
+        name: "Opening Prayer",
         start: "2027-02-01T07:00:00+05:30",
-        description: "We seek Lord Ganesha's blessings so that every ritual ahead is auspicious and free of obstacles.",
+        description: "A quiet morning prayer asking for blessings, so that every ceremony ahead goes smoothly.",
         venueId: "home",
         icon: "🪔",
       },
       {
-        id: "mandap-muhurat",
-        traditionalName: "મંડપ મુહૂર્ત",
-        name: "Mandap Muhurat",
+        id: "canopy-blessing",
+        name: "Canopy Blessing",
         start: "2027-02-01T09:00:00+05:30",
-        description: "The mandap is blessed and raised at the auspicious hour, marking the formal start of the wedding rituals.",
+        description: "The wedding canopy is blessed and raised, marking the formal start of the wedding ceremonies.",
         venueId: "home",
         icon: "🛕",
       },
       {
-        id: "bhojan-samarambh",
-        traditionalName: "ભોજન સમારંભ",
-        name: "Bhojan Samarambh",
+        id: "family-lunch",
+        name: "Family Lunch",
         start: "2027-02-01T12:00:00+05:30",
-        description: "A festive lunch together — because no Gujarati celebration is complete without a feast.",
+        description: "A festive lunch together, because no celebration is complete without a feast.",
         venueId: "home",
         icon: "🍽️",
         inviteNote: FAMILY_INVITED,
       },
       {
-        id: "haldi-rasam",
-        traditionalName: "હલ્દી રસમ",
-        name: "Haldi Rasam",
+        id: "turmeric-ceremony",
+        name: "Turmeric Ceremony",
         start: "2027-02-01T15:00:00+05:30",
         description: "Turmeric, laughter and blessings for the groom. Wear something you don't mind turning yellow.",
         venueId: "home",
         icon: "🌼",
       },
       {
-        id: "raas-garba",
-        traditionalName: "રાસ-ગરબા",
-        name: "Raas-Garba",
+        id: "dance-night",
+        name: "Dance Night",
         start: "2027-02-01T20:00:00+05:30",
-        description: "The Garba Queen's favourite night of the year — now with a wedding attached. Bring your dandiya and your best twirl.",
+        description: "Music, lights and a dance floor that won't stay empty. Bring your best moves.",
         venueId: "home",
         icon: "💃🏻",
         highlight: true,
       },
       {
-        id: "jaan-prasthan",
-        traditionalName: "જાન પ્રસ્થાન",
-        name: "Jaan Prasthan",
+        id: "grooms-procession",
+        name: "Groom's Procession",
         start: "2027-02-02T06:00:00+05:30",
-        description: "The groom's wedding procession sets out for the wedding venue with music, dancing and the whole family.",
+        description: "The groom's procession sets out for the wedding venue with music, dancing and the whole family.",
         venueId: "home",
         icon: "🥁",
         inviteNote: FAMILY_INVITED,
       },
       {
-        id: "hast-melap",
-        traditionalName: "હસ્ત મેળાપ",
-        name: "Hast Melap",
+        id: "wedding-ceremony",
+        name: "Wedding Ceremony",
         start: "2027-02-02T11:00:00+05:30",
-        description: "The sacred moment the bride's and groom's hands are joined, followed by the pheras — seven steps, seven promises.",
+        description: "The moment the bride and groom are joined in marriage, followed by seven sacred vows.",
         venueId: "wedding",
         icon: "💍",
         highlight: true,
@@ -236,12 +171,11 @@ export const wedding = {
   venue: {
     eyebrow: "Getting There",
     title: "Venues",
-    intro: "All rasams before the wedding day take place at Shubh Sthal. Hast Melap is at the wedding venue.",
+    intro: "Every celebration before the wedding day takes place at the family home. The wedding ceremony is at the wedding venue.",
   },
 
   blessings: {
-    gujarati: "આપની ઉપસ્થિતિ અમારું સૌભાગ્ય",
-    translation: "Your presence is our good fortune",
+    heading: "Your presence is our good fortune",
     body: "This auspicious occasion would be incomplete without you. Please join us and bless the couple as they begin their new life together.",
     signoff: "With love,",
   },
@@ -251,6 +185,13 @@ export const wedding = {
    * e.g. "/audio/our-song.mp3". Leave empty to hide the music button.
    */
   music: { src: "", title: "Our song" },
+
+  /** Developer attribution shown in the footer */
+  credits: {
+    developer: "Dhruvil Prajapati",
+    phone: "9099270401",
+    email: "prajapatidhruvil.a@gmail.com",
+  },
 };
 
 export type WeddingConfig = typeof wedding;

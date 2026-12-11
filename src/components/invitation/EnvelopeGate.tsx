@@ -55,7 +55,7 @@ export function EnvelopeGate() {
           transition={{ duration: 1, ease: silk }}
         >
           {/* Atmosphere */}
-          <div aria-hidden className="bg-bandhani absolute inset-0 opacity-50" />
+          <div aria-hidden className="bg-dots absolute inset-0 opacity-50" />
           <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgb(194_24_91/0.35),transparent_60%)]" />
           <Mandala className="text-gold/[0.07] animate-spin-slower pointer-events-none absolute top-1/2 left-1/2 w-[150vmax] max-w-none -translate-x-1/2 -translate-y-1/2" />
 
@@ -89,7 +89,7 @@ export function EnvelopeGate() {
                 animate={{ y: stage === "revealed" ? "-62%" : isOpen ? "-18%" : "0%", zIndex: stage === "revealed" ? 30 : 10 }}
                 transition={{ duration: 1.1, ease: silk, delay: isOpen && stage !== "revealed" ? 0.55 : 0 }}
               >
-                <div className="bg-bandhani absolute inset-2 rounded-sm opacity-40 ring-1 ring-gold-deep/40" />
+                <div className="bg-dots absolute inset-2 rounded-sm opacity-40 ring-1 ring-gold-deep/40" />
                 <p className="label relative text-[0.6rem] text-magenta">The wedding of</p>
                 <p className="font-script relative mt-1 text-4xl text-magenta sm:text-5xl">
                   {groom.first} <span className="text-gold-deep">&amp;</span> {bride.first}
@@ -103,7 +103,7 @@ export function EnvelopeGate() {
                 className="absolute inset-0 z-20 rounded-md bg-gradient-to-t from-plum to-wine"
                 style={{ clipPath: "polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%)" }}
               >
-                <div className="bg-bandhani absolute inset-0 opacity-40" />
+                <div className="bg-dots absolute inset-0 opacity-40" />
                 <p className="font-script absolute inset-x-0 bottom-[6%] text-center text-xl text-gold/50 sm:text-2xl">With love</p>
               </div>
               <svg aria-hidden viewBox="0 0 100 68" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 z-20 h-full w-full">
@@ -121,7 +121,7 @@ export function EnvelopeGate() {
                   className="absolute inset-0 bg-gradient-to-b from-wine to-[#5a0f3f] [backface-visibility:hidden]"
                   style={{ clipPath: "polygon(0 0, 100% 0, 50% 100%)" }}
                 >
-                  <div className="bg-bandhani absolute inset-0 opacity-50" />
+                  <div className="bg-dots absolute inset-0 opacity-50" />
                 </div>
                 <div
                   className="absolute inset-0 bg-plum [backface-visibility:hidden] [transform:rotateX(180deg)]"
@@ -143,7 +143,7 @@ export function EnvelopeGate() {
                     whileHover={{ scale: 1.06 }}
                     whileTap={{ scale: 0.92 }}
                   >
-                    <span className="absolute inset-0 rounded-full bg-rani/40 blur-xl transition-opacity group-hover:opacity-100 animate-pulse" />
+                    <span className="absolute inset-0 rounded-full bg-hot-pink/40 blur-xl transition-opacity group-hover:opacity-100 animate-pulse" />
                     <svg viewBox="0 0 100 100" className="relative h-full w-full drop-shadow-[0_6px_10px_rgb(0_0_0/0.5)]">
                       <defs>
                         <radialGradient id="wax" cx="35%" cy="30%" r="75%">

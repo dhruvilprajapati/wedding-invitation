@@ -79,10 +79,10 @@ export function EventCard({ event, index }: { event: WeddingEvent; index: number
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: 0.8, delay: (index % 3) * 0.1, ease: [0.16, 1, 0.3, 1] }}
     >
-      {event.highlight && <span className="label absolute -top-3 right-7 rounded-full bg-rani px-3 py-1 text-[0.6rem] text-cream">Shubh Muhurat</span>}
+      {event.highlight && <span className="label absolute -top-3 right-7 rounded-full bg-hot-pink px-3 py-1 text-[0.6rem] text-cream">Main Event</span>}
 
       <div className="flex items-start justify-between gap-4">
-        <div className="grid size-14 place-items-center rounded-full bg-gradient-to-br from-gold-soft/20 to-rani/10 text-2xl ring-1 ring-gold/30 transition-transform duration-500 group-hover:rotate-12">
+        <div className="grid size-14 place-items-center rounded-full bg-gradient-to-br from-gold-soft/20 to-hot-pink/10 text-2xl ring-1 ring-gold/30 transition-transform duration-500 group-hover:rotate-12">
           <span aria-hidden>{event.icon}</span>
         </div>
         <div className="text-right">
@@ -93,10 +93,7 @@ export function EventCard({ event, index }: { event: WeddingEvent; index: number
         </div>
       </div>
 
-      <p lang="gu" className="font-gujarati mt-6 text-sm text-gold/80">
-        ॥ {event.traditionalName} ॥
-      </p>
-      <h4 id={headingId} className="font-display mt-1 text-2xl text-cream sm:text-[1.7rem]">
+      <h4 id={headingId} className="font-display mt-6 text-2xl text-cream sm:text-[1.7rem]">
         {event.name}
       </h4>
 
@@ -114,9 +111,7 @@ export function EventCard({ event, index }: { event: WeddingEvent; index: number
             <span aria-hidden className="text-gold/70">⌖</span>
             <span>
               {venue.name}
-              <span lang="gu" className="font-gujarati ml-2 text-xs text-gold/60">
-                {venue.labelGu}
-              </span>
+              <span className="ml-2 text-xs text-gold/60">{venue.label}</span>
             </span>
           </dd>
         </div>

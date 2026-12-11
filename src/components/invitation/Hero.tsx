@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { Mandala } from "@/components/decor/Mandala";
 import { Ornament } from "@/components/decor/Ornament";
 import { Petals } from "@/components/decor/Petals";
-import { Toran } from "@/components/decor/Toran";
+import { Garland } from "@/components/decor/Garland";
 import { useInvitation } from "@/components/providers/InvitationProvider";
 import { HeartBurst } from "@/components/ui/HeartBurst";
 import { wedding } from "@/config/wedding";
@@ -33,7 +33,7 @@ export function Hero() {
     <header ref={ref} id="top" className="relative flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pt-28 pb-24 text-center">
       {/* Backdrop */}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,rgb(74_10_51/0.9),transparent_65%)]" />
-      <div aria-hidden className="bg-bandhani absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
+      <div aria-hidden className="bg-dots absolute inset-0 opacity-40 [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)]" />
       <m.div aria-hidden style={{ y: mandalaY }} className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
         <Mandala className="text-gold/[0.09] animate-spin-slower w-[min(150vw,1000px)]" />
       </m.div>
@@ -46,11 +46,11 @@ export function Hero() {
         animate={opened ? { y: 0 } : undefined}
         transition={{ duration: 1.6, ease: silk, delay: 0.1 }}
       >
-        <Toran className="h-full w-full drop-shadow-[0_8px_12px_rgb(0_0_0/0.4)]" />
+        <Garland className="h-full w-full drop-shadow-[0_8px_12px_rgb(0_0_0/0.4)]" />
       </m.div>
 
       <m.div style={{ y: contentY, opacity: fade }} className="relative z-10 flex max-w-4xl flex-col items-center">
-        <m.div {...show(0.3)} lang="gu" className="font-gujarati flex flex-col gap-1 text-base text-gold/90 sm:text-lg">
+        <m.div {...show(0.3)} className="font-display flex flex-col gap-1 text-base text-gold/90 italic sm:text-lg">
           {wedding.hero.blessings.map((line) => (
             <p key={line}>{line}</p>
           ))}
@@ -77,7 +77,7 @@ export function Hero() {
             className="relative"
           >
             <HeartBurst label="Send the couple some love">
-              <span className="font-script text-rani block px-2 text-6xl leading-none sm:text-7xl md:text-8xl">&amp;</span>
+              <span className="font-script text-hot-pink block px-2 text-6xl leading-none sm:text-7xl md:text-8xl">&amp;</span>
             </HeartBurst>
           </m.span>
           <m.span {...show(1.0)} className="font-display text-foil text-6xl leading-none font-semibold sm:text-7xl md:text-[5.5rem] lg:text-[6.5rem] xl:text-9xl">
@@ -88,10 +88,7 @@ export function Hero() {
         <m.div {...show(1.4)} className="mt-10 flex flex-col items-center">
           <Ornament className="w-56 text-gold/70" />
           <p className="font-label mt-5 text-xl tracking-[0.4em] text-gold-soft sm:text-2xl">{wedding.date.short}</p>
-          <p lang="gu" className="font-gujarati mt-4 text-base text-blush/80 sm:text-lg">
-            {groom.gu} <span className="text-gold/70">ના શુભ લગ્ન</span> {bride.gu}
-          </p>
-          <p className="label mt-3 text-blush/70">
+          <p className="label mt-4 text-blush/70">
             {wedding.date.display}
             {wedding.date.city && ` · ${wedding.date.city}`}
           </p>
@@ -103,7 +100,7 @@ export function Hero() {
 
         <m.div {...show(1.8)} className="mt-10 flex flex-wrap items-center justify-center gap-3">
           <a href="#celebrations" className="btn-gold">
-            View rasams
+            View events
           </a>
           <a href="#venue" className="btn-ghost">
             Venues

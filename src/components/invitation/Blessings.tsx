@@ -1,4 +1,4 @@
-import { Diya } from "@/components/decor/Diya";
+import { Lamp } from "@/components/decor/Lamp";
 import { Mandala } from "@/components/decor/Mandala";
 import { Petals } from "@/components/decor/Petals";
 import { ShareButton } from "@/components/invitation/ShareButton";
@@ -14,16 +14,15 @@ export function Blessings() {
       <Reveal className="relative mx-auto max-w-3xl">
         <div className="flex items-end justify-center gap-6 sm:gap-10" aria-hidden>
           {[0, 0.6, 1.2, 0.3, 0.9].map((d, i) => (
-            <Diya key={i} delay={d} className={i === 2 ? "size-16 sm:size-20" : "size-11 sm:size-14"} />
+            <Lamp key={i} delay={d} className={i === 2 ? "size-16 sm:size-20" : "size-11 sm:size-14"} />
           ))}
         </div>
-        <h2 id="blessings-title" lang="gu" className="font-gujarati text-foil mt-10 text-3xl leading-snug font-semibold sm:text-5xl">
-          {blessings.gujarati}
+        <h2 id="blessings-title" className="font-display text-foil mt-10 text-3xl leading-snug font-semibold italic sm:text-5xl">
+          {blessings.heading}
         </h2>
-        <p className="label mt-4 text-blush/70">{blessings.translation}</p>
         <p className="mx-auto mt-8 max-w-xl text-lg leading-relaxed font-light text-blush/85">{blessings.body}</p>
         <p className="font-display mt-10 text-blush/70 italic">{blessings.signoff}</p>
-        <p className="font-script text-rani mt-2 text-5xl sm:text-6xl">
+        <p className="font-script text-hot-pink mt-2 text-5xl sm:text-6xl">
           {couple.groom.first} &amp; {couple.bride.first}
         </p>
         <div className="mt-12 flex flex-col items-center gap-4">

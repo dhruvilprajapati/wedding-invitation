@@ -8,8 +8,7 @@ import { wedding } from "@/config/wedding";
 import { cn } from "@/lib/format";
 
 const LINKS = [
-  { href: "#story", label: "Our Story" },
-  { href: "#celebrations", label: "Rasams" },
+  { href: "#celebrations", label: "Events" },
   { href: "#venue", label: "Venues" },
 ];
 
